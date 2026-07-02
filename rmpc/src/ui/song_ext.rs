@@ -331,6 +331,9 @@ impl SongExt for Song {
             SongProperty::AlbumArtist => {
                 self.metadata.get("albumartist").map(|v| strategy.resolve(v, tag_separator))
             }
+            SongProperty::AlbumArtistSort => {
+                self.metadata.get("albumartistsort").map(|v| strategy.resolve(v, tag_separator))
+            }
             SongProperty::Duration => self.duration.map(|d| Cow::Owned(d.to_string())),
             SongProperty::Other(name) => {
                 self.metadata.get(name).map(|v| strategy.resolve(v, tag_separator))
